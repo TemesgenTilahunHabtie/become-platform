@@ -83,8 +83,8 @@ export default function DashboardPage() {
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #111", paddingBottom: "20px", marginBottom: "40px" }}>
         <span style={{ fontSize: "16px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Become</span>
         <div style={{ display: "flex", gap: "24px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 600, borderBottom: "2px solid #111", cursor: "pointer", paddingBottom: "4px" }}>Dashboard</span>
-          <span style={{ fontSize: "13px", color: "#666", cursor: "pointer" }}>Capture</span>
+          <a href="/" style={{ fontSize: "13px", fontWeight: 600, color: "#111", textDecoration: "none", borderBottom: "2px solid #111", cursor: "pointer", paddingBottom: "4px" }}>Dashboard</a>
+          <a href="/capture" style={{ fontSize: "13px", color: "#666", textDecoration: "none", cursor: "pointer" }}>Capture</a>
         </div>
       </nav>
 
