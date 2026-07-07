@@ -1,9 +1,12 @@
-import React from "react";
-import IdentityMirror from "@/components/identity-mirror";
-import { InterceptRow } from "@/types";
+"use client";
 
-// Static baseline mockup data to instantly populate the visual layer
-const mockIntercepts: InterceptRow[] = [
+import React, { useState } from "react";
+import IdentityMirror from "@/components/identity-mirror";
+import ActionCenter from "@/components/action-center";
+import { InterceptRow, ActionNode, EngineConfidence } from "@/types";
+
+// Static baseline evidence logs
+const initialIntercepts: InterceptRow[] = [
   {
     id: "int-001",
     created_at: new Date().toISOString(),
@@ -26,7 +29,38 @@ const mockIntercepts: InterceptRow[] = [
   }
 ];
 
+// Single true focal action configuration (expiring exactly 24 hours from now)
+const initialAction: ActionNode = {
+  id: "act-101",
+  intercept_id: "int-001",
+  created_at: new Date().toISOString(),
+  expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+  description: "Open your local code editor and wire up a functional data interface wrapper.",
+  status: "pending"
+};
+
+// Progressive Intelligence tracking payload
+const initialConfidence: EngineConfidence = {
+  evidence_count: 2,
+  days_active: 1,
+  current_tier: "hypothesis",
+  confidence_score: 0.25
+};
+
 export default function DashboardPage() {
+  const [intercepts] = useState<InterceptRow[]>(initialIntercepts);
+  const [activeAction, setActiveAction] = useState<ActionNode | null>(initialAction);
+  const [confidence] = useState<EngineConfidence>(initialConfidence);
+
+  // Core handler to process user resolution decisions
+  const handleResolveAction = (id: string, status: 'completed' | 'deferred', reason?: string) => {
+    if (!activeAction) return;
+    
+    // Simulating clear/update state logic locally for the MVP UI view loop
+    console.log(`Action ${id} updated to status: ${status}. Reason: ${reason || "None"}`);
+    setActiveAction(null); // Clears the queue instantly to protect attention focus
+  };
+
   return (
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 20px" }}>
       {/* Platform Universal Navigation */}
@@ -41,13 +75,15 @@ export default function DashboardPage() {
       {/* Main Structural Storyboard Stack */}
       <main style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
         
-        {/* Phase 2 Object: Identity Mirror Component Integration */}
-        <IdentityMirror intercepts={mockIntercepts} />
+        {/* Phase 2: Identity Mirror */}
+        <IdentityMirror intercepts={intercepts} />
 
-        {/* Placeholder Shell 2: Today's Action */}
-        <div id="action-center-slot" style={{ border: "1px dashed #bbb", padding: "40px", backgroundColor: "#fff", minHeight: "160px" }}>
-          <span style={{ fontSize: "11px", color: "#999", fontWeight: 700, textTransform: "uppercase" }}>2. Action Center Shell</span>
-        </div>
+        {/* Phase 3: Action Center Integration */}
+        <ActionCenter 
+          activeAction={activeAction} 
+          confidence={confidence} 
+          onResolveAction={handleResolveAction} 
+        />
 
         {/* Placeholder Shell 3: Behavior Snapshot */}
         <div id="behavior-snapshot-slot" style={{ border: "1px dashed #bbb", padding: "40px", backgroundColor: "#fff", minHeight: "140px" }}>
