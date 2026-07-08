@@ -1,3 +1,17 @@
-node_modules/  
-.env.local  
-Thumbs.db 
+# Next.js build outputs
+.next/
+out/
+
+# Dependencies
+node_modules/
+
+# Environment Secrets & Local Configurations
+.env
+.env.local
+.env.production
+.env.development
+
+# Windows System Artifacts
+Thumbs.db
+ehthumbs.db
+Desktop.ini
