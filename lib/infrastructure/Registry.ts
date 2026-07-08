@@ -3,13 +3,13 @@
  * ARCHITECTURE LAYER: Cross-Cutting Orchestration Layer
  */
 
-import { InterceptRepository, AIAnalysisService } from '@/types/intercept';
-import { SupabaseInterceptRepository } from '@/lib/repositories/SupabaseInterceptRepository';
-import { aiAnalysisService } from '@/services/aiAnalysis'; 
-import { logger } from '@/lib/logging/Logger';
+import { InterceptRepository, AIAnalysisService } from '../../types/intercept';
+import { SupabaseInterceptRepository } from '../repositories/SupabaseInterceptRepository';
+import { aiAnalysisService } from '../../services/aiAnalysis'; 
+import { logger } from '../logging/Logger';
 
-// Instantiate a single global instance for database coordination
-const activeSupabaseRepository = new SupabaseInterceptRepository();
+// Explicitly type the instantiated database repository instance to enforce contract matching
+const activeSupabaseRepository: InterceptRepository = new SupabaseInterceptRepository();
 
 class InfrastructureRegistry {
   public getRepository(): InterceptRepository {

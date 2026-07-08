@@ -34,11 +34,20 @@ export class AIAnalysis {
 
 export interface Intercept {
   id: string;
-  sourceUrl: string | null;
+  sourceUrl: string;
   rawReflection: string;
-  aiAnalysis: AIAnalysis | null;
   actionCompleted: boolean;
   createdAt: string;
+  // Add these lines here:
+  deferredCount?: number;
+  lastDeferredAt?: string;
+  completedAt?: string;
+  aiAnalysis?: { 
+    target_identity: string;
+    gap: string;
+    micro_action: string;
+    completed: boolean;
+  };
 }
 
 /**

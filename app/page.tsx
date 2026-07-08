@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import IdentityMirror from "@/components/identity-mirror";
-import ActionCenter from "@/components/action-center";
-import BehaviorSnapshot from "@/components/behavior-snapshot";
+import IdentityMirror from "@/components/IdentityMirror";
+import ActionCenter from "@/components/ActionCenter";
+import BehaviorSnapshot from "@/components/BehaviorSnapshot";
 import { InterceptRow, ActionNode, EngineConfidence } from "@/types";
 
 const initialIntercepts: InterceptRow[] = [
@@ -28,7 +28,6 @@ const initialAction: ActionNode = {
   status: "pending"
 };
 
-// Mock historical actions representing what the user did previously
 const mockHistory: ActionNode[] = [
   {
     id: "act-099",
@@ -64,16 +63,12 @@ export default function DashboardPage() {
 
   const handleResolveAction = (id: string, status: 'completed' | 'deferred', reason?: string) => {
     if (!activeAction) return;
-    
-    // Create resolved item log payload
     const resolvedItem: ActionNode = {
       ...activeAction,
       status,
       deferral_reason: reason,
       resolved_at: new Date().toISOString()
     };
-
-    // Push into structural history ledger list instantly
     setHistory([resolvedItem, ...history]);
     setActiveAction(null);
   };
@@ -82,22 +77,10 @@ export default function DashboardPage() {
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 20px" }}>
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #111", paddingBottom: "20px", marginBottom: "40px" }}>
         <span style={{ fontSize: "16px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Become</span>
-        <div style={{ display: "flex", gap: "24px" }}>
-          <a href="/" style={{ fontSize: "13px", fontWeight: 600, color: "#111", textDecoration: "none", borderBottom: "2px solid #111", cursor: "pointer", paddingBottom: "4px" }}>Dashboard</a>
-          <a href="/capture" style={{ fontSize: "13px", color: "#666", textDecoration: "none", cursor: "pointer" }}>Capture</a>
-        </div>
       </nav>
-
       <main style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
         <IdentityMirror intercepts={intercepts} />
-        
-        <ActionCenter 
-          activeAction={activeAction} 
-          confidence={confidence} 
-          onResolveAction={handleResolveAction} 
-        />
-
-        {/* Phase 4: Behavior Snapshot Integration */}
+        <ActionCenter activeAction={activeAction} confidence={confidence} onResolveAction={handleResolveAction} />
         <BehaviorSnapshot history={history} />
       </main>
     </div>
