@@ -1,9 +1,21 @@
+/**
+ * PURPOSE: Global Application Root Layout Shell
+ * ARCHITECTURE LAYER: Presentation Framework Tier / View Shell
+ * RESPONSIBILITIES: Provides the base HTML and body wrappers for all pages, 
+ *                   and injects global styling directives across the application ecosystem.
+ * INPUTS: React Node Children Components
+ * OUTPUTS: Hydrated Core HTML Shell Structure
+ * DEPENDENCIES: './globals.css', 'next'
+ * WHY THIS EXISTS: Acts as the primary entrance node for the Next.js App Router,
+ *                  ensuring global CSS variables and theme configurations initialize properly.
+ */
+
+import "./globals.css";
 import type { Metadata } from "next";
-import React from "react";
 
 export const metadata: Metadata = {
-  title: "Become | Identity-Behavior OS",
-  description: "Transform intention into daily execution.",
+  title: "Become Workspace",
+  description: "Operational Analytics & Identity Alignment Grid",
 };
 
 export default function RootLayout({
@@ -12,8 +24,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body style={{ margin: 0, padding: 0, backgroundColor: "#fafafa", fontFamily: "sans-serif", color: "#111" }}>
+    <html lang="en" className="bg-black text-zinc-100 antialiased">
+      <body className="min-h-screen bg-black text-zinc-100 selection:bg-green-500/30 selection:text-green-400">
         {children}
       </body>
     </html>
